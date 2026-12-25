@@ -28,6 +28,17 @@ flowchart TD
   E -->|缺規則| X
 ```
 
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定位|memory-contract.json|核對目標與權限|欄位對應|
+|回憶|index-workflow.md|查找相關記錄|內容與來源|
+|保存|memory-operations.md|依規則寫入並核對|保存結果|
+
+</details>
+
 ## manage-task-handoff
 
 [skills/manage-task-handoff/SKILL.md](../skills/manage-task-handoff/SKILL.md)
@@ -55,6 +66,18 @@ flowchart TD
   G -->|版本不符| X
 ```
 
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|接收|task-handoff-contract.json|核對任務與版本|任務狀態|
+|交接或續接|記錄、中斷點|HandoffRecordCore.psm1|交接內容或下一步|
+|封存|時鐘、完整清單|篩選可封存項目|候選清單|
+|回寫|storage-adapter-contract.md|比對呼叫端結果|更新狀態|
+
+</details>
+
 ## review-agent-skills
 
 [skills/review-agent-skills/SKILL.md](../skills/review-agent-skills/SKILL.md)
@@ -74,6 +97,17 @@ flowchart TD
   D -->|否| F
   E --> F
 ```
+
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定界|基準、變更檔|執行專案檢查|檢查結果|
+|審查|review-methodology.md|核對指令與資源|問題與位置|
+|需要實測|forward-testing.md|測試情境|驗證證據|
+
+</details>
 
 ## plan-production-change
 
@@ -96,6 +130,17 @@ flowchart TD
   E --> G
   F --> G
 ```
+
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|調查|程式碼、呼叫端|追蹤影響|相依清單|
+|評估|領域與測試規則|分析風險|假設與驗證需求|
+|規劃|複雜時讀full-plan-format.md|拆分工作與測試|變更計畫|
+
+</details>
 
 ## investigate-datadog-logs
 
@@ -124,6 +169,17 @@ flowchart TD
   G -->|足夠| I
 ```
 
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定界|網址、時間、環境|解析篩選條件|查詢範圍|
+|查證|logs或traces指南|查事件、聚合或追蹤|樣本與統計|
+|判讀|樣本、涵蓋範圍|交叉核對|結論與缺口|
+
+</details>
+
 ## verify-data-access-performance
 
 [skills/verify-data-access-performance/SKILL.md](../skills/verify-data-access-performance/SKILL.md)
@@ -146,6 +202,17 @@ flowchart TD
   F -->|證據不足| C
   F -->|可判讀| G
 ```
+
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|診斷|查詢、資料庫規則|定位瓶頸|量測基準|
+|量測|測試資料|建資料後歸零並多次執行|耗時與SQL次數|
+|比較|功能結果、樣本|N+1時比較不同規模|效能差異|
+
+</details>
 
 ## operate-environment-authorized-sql
 
@@ -170,3 +237,14 @@ flowchart TD
   E -->|待處理| E
   E -->|結束| F
 ```
+
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|連線|部署資訊、連線ID|核對CLI與登入|實際環境|
+|判斷|sql-policy.md|核對操作權限|允許或拒絕|
+|執行|workflow.md|提交並追蹤請求|結果與狀態|
+
+</details>
